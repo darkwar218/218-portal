@@ -386,6 +386,203 @@ publicView=async function(){
 };
 if(window.matchMedia){const desktop70=window.matchMedia('(min-width: 701px)');desktop70.addEventListener?.('change',e=>{if(e.matches)closeMobileMenu70()})}
 
+/* 218 Portal V7.1 — responsive administrator workspace. No schema changes. */
+const adminPages71={
+  home:{title:'종합 현황',group:'대시보드',description:'연맹 운영에 필요한 현황과 자주 하는 작업을 한곳에서 확인하세요.'},
+  members:{title:'연맹원 관리',group:'연맹 관리',description:'연맹원 닉네임을 등록하고 명단을 관리하세요.'},
+  power:{title:'전투력 종합',group:'연맹 관리',description:'1–4편대 전투력과 순위, 이전 기록 대비 성장률을 확인하세요.'},
+  surveys:{title:'설문 관리',group:'운영 관리',description:'질문을 구성하고 설문 응답과 참여 현황을 확인하세요.'},
+  events:{title:'일정 관리',group:'운영 관리',description:'이벤트 시간과 달력 표시 색상을 설정하세요. 시간 입력은 한국시간(KST) 기준입니다.'},
+  notices:{title:'공지 관리',group:'운영 관리',description:'연맹원에게 전달할 소식을 작성하고 공개 여부를 관리하세요.'},
+  inquiries:{title:'문의사항',group:'커뮤니티',description:'접수된 질문을 확인하고 답변을 작성하세요.'},
+  board:{title:'자유게시판',group:'커뮤니티',description:'게시글과 댓글을 확인하고 공개 여부를 관리하세요.'},
+  tips:{title:'공략 TIP',group:'커뮤니티',description:'함께 나눌 공략과 도움이 되는 정보를 관리하세요.'},
+  admins:{title:'관리자 · 권한',group:'설정',description:'관리자 계정과 역할별 기능 범위를 확인하세요.'},
+  backup:{title:'데이터 백업',group:'설정',description:'현재 데이터를 파일로 내려받아 보관하세요.'}
+};
+const adminGroups71=[['대시보드',['home']],['연맹 관리',['members','power']],['운영 관리',['surveys','events','notices']],['커뮤니티',['inquiries','board','tips']],['설정',['admins','backup']]];
+const adminIconPaths71={
+  home:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  members:'<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-4-5.65"/>',
+  power:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  surveys:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 4V2h6v2M8 10h8M8 15h5"/>',
+  events:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 11h18M8 15h2M14 15h2"/>',
+  notices:'<path d="m4 10 14-6v16L4 14v-4ZM4 10H2v4h2M7 15l2 6h3M21 9v6"/>',
+  inquiries:'<path d="M21 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 15-4Z"/><path d="M9 9h7M9 13h5"/>',
+  board:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  tips:'<path d="M9 18h6M10 22h4M8 15a6 6 0 1 1 8 0l-1 2H9Z"/>',
+  admins:'<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/>',
+  backup:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+  public:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8M12 18v4M3 8h18"/>',
+  logout:'<path d="M9 4H4v16h5M9 12h12m-4-4 4 4-4 4"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  refresh:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 6a8 8 0 0 1 13 3M5 15a8 8 0 0 0 13 3"/>',
+  arrow:'<path d="m9 5 7 7-7 7"/>',
+  pin:'<path d="m9 3 6 0-1 6 4 4H6l4-4-1-6ZM12 13v8"/>'
+};
+function adminIcon71(name){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${adminIconPaths71[name]||adminIconPaths71.board}</svg>`}
+function adminRole71(){return me?.role==='owner'?'최고관리자':'관리자'}
+function adminNavigation71(){return adminGroups71.map(([group,keys])=>`<div class="adminNavGroup71"><h2>${group}</h2>${keys.filter(k=>Object.hasOwn(tabs,k)).map(k=>`<button type="button" class="adminNavLink71 ${page===k?'active':''}" ${page===k?'aria-current="page"':''} onclick="go('${k}')">${adminIcon71(k)}<span>${adminPages71[k].title}</span></button>`).join('')}</div>`).join('')}
+let adminObserver71=null,adminEnhanceQueued71=false,adminEnhancing71=false,adminMenuReturn71=null,adminRefreshBusy71=false;
+const adminHeaderSmall71=document.querySelector('header .brand small')?.textContent||'OFFICIAL ALLIANCE PLATFORM';
+function closeAdminMenu71(){const d=$('adminMenu71');if(d?.open)d.close();$('adminMenuToggle71')?.setAttribute('aria-expanded','false');document.body.classList.remove('adminMenuOpen71')}
+function openAdminMenu71(){
+  if(!me||!document.body.classList.contains('adminPortal71'))return;
+  closeAdminMenu71();$('adminMenu71')?.remove();
+  const d=document.createElement('dialog');d.id='adminMenu71';d.className='adminMenu71';d.setAttribute('aria-labelledby','adminMenuTitle71');
+  d.innerHTML=`<div class="adminMenuTop71"><div><small>218 ALLIANCE</small><h2 id="adminMenuTitle71">관리자 메뉴</h2></div><button type="button" aria-label="관리자 메뉴 닫기" onclick="closeAdminMenu71()">${adminIcon71('close')}</button></div><div class="adminMenuIdentity71"><strong>${esc(me.nickname)}</strong><span>${adminRole71()}</span></div><nav aria-label="모바일 관리자 메뉴">${adminNavigation71()}</nav><div class="adminMenuBottom71"><button type="button" onclick="enterPublic218()">${adminIcon71('public')}<span>연맹원 화면 보기</span></button><button type="button" onclick="logout()">${adminIcon71('logout')}<span>로그아웃</span></button></div>`;
+  d.addEventListener('click',e=>{if(e.target===d)closeAdminMenu71()});
+  d.addEventListener('close',()=>{document.body.classList.remove('adminMenuOpen71');$('adminMenuToggle71')?.setAttribute('aria-expanded','false');if(me){const target=adminMenuReturn71?.isConnected?adminMenuReturn71:$('adminMenuToggle71');target?.focus()}adminMenuReturn71=null});
+  d.addEventListener('cancel',e=>{e.preventDefault();closeAdminMenu71()});
+  document.body.append(d);adminMenuReturn71=$('adminMenuToggle71')||document.activeElement;d.showModal();document.body.classList.add('adminMenuOpen71');$('adminMenuToggle71')?.setAttribute('aria-expanded','true');d.querySelector('button[aria-label]')?.focus();
+}
+adminHeader218=function(){
+  if(!me)return;
+  document.body.classList.add('adminPortal71');
+  const brand=document.querySelector('header .brand'),title=brand?.querySelector('h1'),small=brand?.querySelector('small');
+  if(title)title.textContent='218 관리센터';if(small)small.textContent='ALLIANCE MANAGEMENT';
+  if(brand&&!$('adminMenuToggle71')){const button=document.createElement('button');button.id='adminMenuToggle71';button.type='button';button.setAttribute('aria-label','관리자 메뉴 열기');button.setAttribute('aria-controls','adminMenu71');button.setAttribute('aria-expanded','false');button.innerHTML=adminIcon71('menu');button.onclick=openAdminMenu71;brand.before(button)}
+  $('session').innerHTML=`<div class="adminIdentity71"><strong>${esc(me.nickname)}</strong><span>${adminRole71()}</span></div><button type="button" class="adminPublicButton71" onclick="enterPublic218()">${adminIcon71('public')}<span>연맹원 화면</span></button><button type="button" class="adminLogout71" aria-label="로그아웃" title="로그아웃" onclick="logout()">${adminIcon71('logout')}<span>로그아웃</span></button>`;
+};
+function adminFocus71(id){const el=$(id);if(!el)return;el.closest('section')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});el.focus({preventScroll:true})}
+async function refreshAdmin71(){if(!me||busy||adminRefreshBusy71)return;adminRefreshBusy71=true;const button=$('adminRefresh71');if(button){button.disabled=true;button.setAttribute('aria-busy','true')}try{await load();msg('최신 데이터를 불러왔습니다.')}catch(e){if(me)msg('조회 오류: '+e.message)}finally{adminRefreshBusy71=false;const current=$('adminRefresh71');if(current){current.disabled=false;current.removeAttribute('aria-busy')}}}
+function adminHeadingAction71(){
+  if(page==='home')return `<button type="button" id="adminRefresh71" onclick="refreshAdmin71()" ${adminRefreshBusy71?'disabled aria-busy="true"':''}>${adminIcon71('refresh')}<span>새로고침</span></button>`;
+  const action={members:["adminFocus71('names')",'연맹원 등록'],events:["adminFocus71('postTitle')",'일정 작성'],notices:["adminFocus71('postTitle')",'공지 작성'],surveys:["adminFocus71('dtitle')",'설문 작성'],power:['exportPower()','전투력 CSV'],admins:me.role==='owner'?["adminFocus71('inviteName')",'관리자 초대']:null};
+  if(communityKinds218.includes(page))return `<button type="button" class="primary" onclick="openBoardWrite218()">${adminIcon71('plus')}<span>글쓰기</span></button>`;
+  const x=action[page];return x?`<button type="button" class="primary" onclick="${x[0]}">${adminIcon71(page==='power'?'backup':'plus')}<span>${x[1]}</span></button>`:'';
+}
+function updateAdminShell71(){
+  if(!me)return;
+  document.body.classList.add('adminPortal71');document.body.dataset.adminPage71=page;
+  const nav=$('nav');nav.setAttribute('aria-label','관리자 메뉴');nav.innerHTML=`<div class="adminNavBrand71"><span class="adminNavMark71">218</span><div><strong>ALLIANCE</strong><small>연맹 관리센터</small></div></div>${adminNavigation71()}<div class="adminNavFoot71">${adminIcon71('admins')}<span>${adminRole71()}로 접속 중</span></div>`;
+  let heading=$('adminHeading71');if(!heading){heading=document.createElement('div');heading.id='adminHeading71';heading.className='adminHeading71';$('app').before(heading)}
+  const p=adminPages71[page]||adminPages71.home;
+  heading.innerHTML=`<div><p class="adminEyebrow71">218 ADMIN · ${p.group}</p><h2>${p.title}</h2><p class="adminDescription71">${p.description}</p></div><div class="adminHeadingActions71">${adminHeadingAction71()}</div>`;
+  $('app').classList.add('adminApp71');startAdminObserver71();enhanceAdminContent71();
+}
+function cleanupAdmin71(){
+  closeAdminMenu71();$('adminMenu71')?.remove();$('adminMenuToggle71')?.remove();$('adminHeading71')?.remove();
+  if(adminObserver71)adminObserver71.disconnect();adminEnhanceQueued71=false;
+  document.body.classList.remove('adminPortal71','adminMenuOpen71');delete document.body.dataset.adminPage71;
+  const app=$('app');if(app){for(const name of [...app.classList])if(/^admin.*71$/.test(name))app.classList.remove(name)}
+  $('nav').removeAttribute('aria-label');const small=document.querySelector('header .brand small');if(small)small.textContent=adminHeaderSmall71;
+  const title=document.querySelector('header .brand h1');if(title)title.textContent='218 Alliance Portal';
+}
+function startAdminObserver71(){
+  if(!adminObserver71)adminObserver71=new MutationObserver(()=>{if(adminEnhancing71||adminEnhanceQueued71||!me)return;adminEnhanceQueued71=true;queueMicrotask(()=>{adminEnhanceQueued71=false;if(me&&document.body.classList.contains('adminPortal71'))enhanceAdminContent71()})});
+  adminObserver71.observe($('app'),{childList:true,subtree:true});
+}
+function wrapAdminFields71(parent){
+  for(const label of [...parent.children].filter(x=>x.tagName==='LABEL')){
+    if(label.querySelector('input')){label.classList.add('adminCheck71');continue}
+    const input=label.nextElementSibling;if(!input||!['INPUT','TEXTAREA','SELECT'].includes(input.tagName)||input.type==='hidden')continue;
+    const field=document.createElement('div');field.className='adminField71';
+    if(input.tagName==='TEXTAREA'||/title|Title|inviteResult|^dq\d/.test(input.id))field.classList.add('adminFieldFull71');
+    label.before(field);field.append(label,input);if(input.id)label.htmlFor=input.id;
+  }
+  for(const picker of parent.querySelectorAll(':scope > .picker218'))picker.classList.add('adminFieldFull71');
+}
+function labelAdminControl71(id,label){const el=$(id);if(el&&!el.hasAttribute('aria-label')&&!document.querySelector(`label[for="${id}"]`))el.setAttribute('aria-label',label)}
+function memberSearch71(value){
+  const table=$('adminMembersTable71');if(!table)return;
+  const query=value.trim().toLocaleLowerCase();let matches=0;
+  for(const row of table.tBodies[0]?.rows||[]){const visible=!query||row.cells[0]?.textContent.toLocaleLowerCase().includes(query);row.hidden=!visible;if(visible)matches++}
+  const count=$('adminMemberMatch71');if(count)count.textContent=`${matches}명 / 전체 ${db.members.length}명`;
+  const empty=$('adminMemberEmpty71');if(empty){empty.hidden=matches!==0;empty.textContent=db.members.length?'검색 결과가 없습니다.':'등록된 연맹원이 없습니다.'}
+}
+function enhanceAdminTables71(app){
+  [...app.querySelectorAll('table')].forEach((table,index)=>{
+    if(table.dataset.adminTable71)return;table.dataset.adminTable71='1';table.classList.add('adminTable71');table.setAttribute('role','table');
+    const headers=[...table.querySelectorAll('thead th')].map(th=>{th.scope='col';return th.textContent.trim()});
+    const capability=page==='admins'&&headers.some(x=>x.includes('비로그인'));
+    const wide=(page==='power'&&index===0)||page==='surveys'||capability;
+    const cards=page==='members'||(page==='admins'&&!capability)||['events','notices',...communityKinds218].includes(page);
+    table.classList.add(wide?'adminWideTable71':cards?'adminCardTable71':'adminCompactTable71');
+    for(const row of table.querySelectorAll('tbody tr'))for(const [i,cell] of [...row.cells].entries()){
+      if(cell.colSpan>1){cell.classList.add('adminEmptyCell71');continue}
+      cell.dataset.label=headers[i]||'';if(i===0)cell.classList.add('adminRowTitle71');
+      if(cell.querySelector('button')&&i>0)cell.classList.add('adminRowActions71');
+      for(const input of cell.querySelectorAll('input'))input.setAttribute('aria-label',`${row.cells[0]?.textContent.trim()} · ${headers[i]||'입력'}`);
+    }
+    const wrapper=table.parentElement;if(wrapper){wrapper.classList.add('adminTableScroll71');if(wide){wrapper.tabIndex=0;wrapper.setAttribute('role','region');wrapper.setAttribute('aria-label',`${table.closest('section')?.querySelector('h2,h3')?.textContent||'데이터'} 표 · 좌우로 이동 가능`);const hint=document.createElement('p');hint.className='adminScrollHint71';hint.textContent='표를 좌우로 움직이면 모든 항목을 볼 수 있어요.';wrapper.before(hint)}}
+    if(capability)table.closest('section')?.classList.add('adminFullSpan71');
+    if(page==='members'&&index===0){
+      table.id='adminMembersTable71';const search=document.createElement('div');search.className='adminSearch71';search.innerHTML='<label for="adminMemberSearch71">닉네임 검색</label><input type="search" id="adminMemberSearch71" placeholder="찾을 닉네임을 입력하세요" autocomplete="off"><span id="adminMemberMatch71" role="status"></span>';
+      (wrapper||table).before(search);$('adminMemberSearch71').oninput=e=>memberSearch71(e.target.value);
+      const empty=document.createElement('p');empty.id='adminMemberEmpty71';empty.className='adminEmpty71';empty.textContent='검색 결과가 없습니다.';(wrapper||table).after(empty);memberSearch71('');
+    }
+  });
+}
+function enhanceAdminContent71(){
+  if(!me||adminEnhancing71||!document.body.classList.contains('adminPortal71'))return;
+  adminEnhancing71=true;adminObserver71?.disconnect();
+  try{
+    const app=$('app');
+    for(const [k,p] of [['adminMembersGrid71','members'],['adminPowerGrid71','power'],['adminSettingsGrid71','admins'],['adminPostsGrid71','posts']])app.classList.toggle(k,p==='posts'?['events','notices'].includes(page):page===p);
+    const sections=[...app.children].filter(x=>x.tagName==='SECTION');
+    for(const section of sections){section.classList.add('adminPanel71');wrapAdminFields71(section)}
+    if(page==='members'){
+      sections[0]?.classList.add('adminMemberCreate71');sections[1]?.classList.add('adminMemberList71');labelAdminControl71('names','등록할 연맹원 닉네임 · 한 줄에 한 명');
+      if($('names'))$('names').rows=6;
+    }
+    if(['events','notices'].includes(page)){
+      sections[0]?.classList.add('adminEditor71');sections[1]?.classList.add('adminListPanel71');
+      const form=$('postForm');if(form){form.classList.add('adminForm71');wrapAdminFields71(form);form.querySelector('.line')?.classList.add('adminFormActions71')}
+    }
+    if(page==='surveys'){
+      const editor=$('dtitle')?.closest('section');if(editor){editor.classList.add('adminSurveyEditor71');for(const section of editor.querySelectorAll(':scope > section')){section.classList.add('adminQuestion71');wrapAdminFields71(section);section.querySelector('.line')?.classList.add('adminQuestionActions71')}
+        for(const select of editor.querySelectorAll('select[id^="dt"]'))if(!select.closest('.adminField71')){const field=document.createElement('div');field.className='adminField71';const label=document.createElement('label');label.textContent='질문 유형';label.htmlFor=select.id;select.before(field);field.append(label,select)}
+        editor.querySelector(':scope > .line')?.classList.add('adminFormActions71');
+      }
+      for(const button of app.querySelectorAll('button[onclick^="moveQuestion"]'))button.setAttribute('aria-label',button.textContent.includes('↑')?'질문 위로 이동':'질문 아래로 이동');
+      const submit=app.querySelector('button[onclick="saveFullSurvey()"]');if(submit)submit.classList.add('primary');
+    }
+    if(page==='admins')for(const select of app.querySelectorAll('select[id^="adminMember"]')){select.closest('.line')?.classList.add('adminAccountLink71');select.setAttribute('aria-label',`${select.closest('.line')?.querySelector('b')?.textContent||'관리자'} 게임 닉네임 연결`)}
+    for(const form of app.querySelectorAll('form[id^="board"]')){form.classList.add('adminCommunityForm71');wrapAdminFields71(form)}
+    labelAdminControl71('boardSearch218','게시글 제목 검색');labelAdminControl71('boardCommentText218','댓글 내용');
+    const write=$('boardWrite218');if(write){write.setAttribute('aria-label','게시글 작성');const close=write.querySelector('button[type="button"]');if(close)close.setAttribute('aria-label','글쓰기 창 닫기')}
+    for(const picker of app.querySelectorAll('.picker218')){const file=picker.querySelector('input[type="file"]'),label=picker.querySelector('label');if(file&&label){if(!file.id)file.id=picker.id+'File71';label.htmlFor=file.id;file.setAttribute('aria-label','사진 첨부 · 최대 3장')}}
+    for(const button of app.querySelectorAll('button')){const action=button.getAttribute('onclick')||'';if(/^(delete|remove|revoke)/.test(action))button.classList.add('danger')}
+    enhanceAdminTables71(app);
+    for(const button of document.querySelectorAll('#adminHeading71 button')){
+      const action=button.getAttribute('onclick')||'',target=action.match(/^adminFocus71\('([^']+)'\)$/)?.[1];
+      if(target)button.disabled=!$(target);
+      if(action==='openBoardWrite218()')button.disabled=!(boardAdmin218&&boardKind218===page&&app.querySelector('.boardPanel218'));
+    }
+  }finally{adminEnhancing71=false;if(me&&document.body.classList.contains('adminPortal71'))startAdminObserver71()}
+}
+function dashboardEmpty71(text,error=false){return `<div class="${error?'adminError71':'adminEmpty71'}">${esc(text)}</div>`}
+renderDashboard=function(){
+  if(!me)return;
+  const active=db.surveys.filter(s=>!s.closed&&(!s.deadline||Date.now()<Date.parse(s.deadline))),totals=[0,1,2,3].map(i=>db.members.reduce((a,m)=>a+Number(m.p[i]||0),0)),max=Math.max(1,...totals);
+  const surveys=[...(db.raw?.surveys||[])].sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)).slice(0,5);
+  const stats=[['members','전체 연맹원',db.members.length+'명','등록된 활동 명단'],['surveys','진행 중 설문',active.length+'건','설문과 응답 관리'],['events','오늘 일정','—','한국시간 KST 기준'],['notices','공지사항','—','공개·비공개 전체']];
+  $('app').innerHTML=`<div class="adminStats71">${stats.map(([key,title,value,detail],i)=>`<button type="button" class="adminStat71" onclick="go('${key}')"><span class="adminStatIcon71">${adminIcon71(key)}</span><span class="adminStatLabel71">${title}</span><strong id="dashstat${i}">${value}</strong><small>${detail}</small></button>`).join('')}</div><div class="adminQuick71" aria-label="자주 하는 작업">${[['notices','공지 작성','연맹에 소식 전하기'],['events','일정 등록','날짜·시간·색상 설정'],['surveys','설문 만들기','질문 구성과 응답 확인'],['members','연맹원 관리','닉네임 등록·변경']].map(([k,title,sub])=>`<button type="button" onclick="go('${k}')">${adminIcon71(k)}<span>${title}<small>${sub}</small></span>${adminIcon71('arrow')}</button>`).join('')}</div><div class="adminDashboardGrid71"><section class="adminPanel71"><div class="adminPanelHead71"><h3>최근 설문 참여 현황</h3><button type="button" onclick="go('surveys')">전체 보기 ${adminIcon71('arrow')}</button></div><div class="adminSurveyRows71">${surveys.map(s=>{const count=db.raw.responses.filter(r=>r.survey_id===s.id&&db.members.some(m=>m.id===r.member_id)).length,ratio=db.members.length?Math.round(count/db.members.length*100):0,open=active.some(a=>a.id===s.id);return `<button type="button" class="adminSurveyRow71" onclick="go('surveys')"><strong>${esc(s.title)}</strong><span class="adminSurveyCount71">${count} / ${db.members.length}명 · ${ratio}%</span><span class="adminProgress71" role="progressbar" aria-label="${esc(s.title)} 참여율" aria-valuenow="${Math.min(100,ratio)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.min(100,ratio)}%"></i></span><small class="adminSurveyStatus71 ${open?'isOpen71':''}">${open?'진행 중':'종료'}</small></button>`}).join('')||dashboardEmpty71('등록된 설문이 없습니다.')}</div></section><section class="adminPanel71"><div class="adminPanelHead71"><h3>다가오는 일정</h3><button type="button" onclick="go('events')">전체 보기 ${adminIcon71('arrow')}</button></div><div id="dashEvents" class="adminEventList71" aria-busy="true">${dashboardEmpty71('일정을 불러오는 중…')}</div></section><section class="adminPanel71"><div class="adminPanelHead71"><h3>최근 공지사항</h3><button type="button" onclick="go('notices')">전체 보기 ${adminIcon71('arrow')}</button></div><div id="dashNotices" class="adminNoticeList71" aria-busy="true">${dashboardEmpty71('공지를 불러오는 중…')}</div></section><section class="adminPanel71"><div class="adminPanelHead71"><h3>연맹 전투력 현황</h3><button type="button" onclick="go('power')">상세 보기 ${adminIcon71('arrow')}</button></div><div class="adminPowerTotal71"><span>1–4편대 합계</span><strong>${totals.reduce((a,b)=>a+b,0).toFixed(2)} <small>G</small></strong></div><div class="adminPowerBars71">${totals.map((value,i)=>`<div class="adminPowerBar71"><span>${i+1}편대</span><strong>${value.toFixed(2)} G</strong><div><i style="width:${Math.max(0,value/max*100)}%;--bar-color71:${['#326ee8','#159d9c','#6d5bd2','#d08d22'][i]}"></i></div></div>`).join('')}</div></section></div>`;
+  const anchor=$('dashEvents'),noticeAnchor=$('dashNotices'),userId=me.user_id;
+  const current=()=>me?.user_id===userId&&page==='home'&&$('dashEvents')===anchor;
+  const eventsJob=all('events').then(events=>{
+    if(!current())return;anchor.removeAttribute('aria-busy');
+    const day=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',dateStyle:'short'}).format(new Date(d));
+    $('dashstat2').textContent=events.filter(x=>Number.isFinite(Date.parse(x.starts_at))&&day(x.starts_at)===day(Date.now())).length+'건';
+    const upcoming=events.filter(x=>Date.parse(x.ends_at||x.starts_at)>=Date.now()).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at)).slice(0,4);
+    anchor.innerHTML=upcoming.map(x=>{const parts=new Intl.DateTimeFormat('ko',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date(x.starts_at));const month=parts.find(p=>p.type==='month')?.value||'',date=parts.find(p=>p.type==='day')?.value||'';return `<button type="button" class="adminEventRow71" onclick="go('events')"><span class="adminDateTile71" style="--event-color71:${eventColor218(x.color)}"><small>${month}월</small><strong>${date}</strong></span><span class="adminListText71"><strong>${esc(x.title)}</strong><small>${esc(dateText(x.starts_at))}</small><small>${x.published?'공개':'비공개'} · ${esc(x.category||'기타')}</small></span></button>`}).join('')||dashboardEmpty71('예정된 일정이 없습니다.');
+  }).catch(()=>{if(current()){anchor.removeAttribute('aria-busy');$('dashstat2').textContent='—';anchor.innerHTML=dashboardEmpty71('일정을 불러오지 못했습니다. 새로고침으로 다시 확인하세요.',true)}});
+  const noticesJob=all('notices').then(notices=>{
+    if(!current())return;noticeAnchor.removeAttribute('aria-busy');$('dashstat3').textContent=notices.length+'건';
+    noticeAnchor.innerHTML=[...notices].sort((a,b)=>Number(b.pinned)-Number(a.pinned)||Date.parse(b.created_at)-Date.parse(a.created_at)).slice(0,4).map(x=>`<button type="button" class="adminNoticeRow71" onclick="go('notices')">${adminIcon71(x.pinned?'pin':'notices')}<span class="adminListText71"><strong>${esc(x.title)}</strong><small>${esc(dateText(x.created_at))} · ${x.published?'공개':'비공개'}${x.pinned?' · 상단 고정':''}</small></span>${adminIcon71('arrow')}</button>`).join('')||dashboardEmpty71('등록된 공지가 없습니다.');
+  }).catch(()=>{if(current()){noticeAnchor.removeAttribute('aria-busy');$('dashstat3').textContent='—';noticeAnchor.innerHTML=dashboardEmpty71('공지를 불러오지 못했습니다. 새로고침으로 다시 확인하세요.',true)}});
+  Promise.allSettled([eventsJob,noticesJob]);
+};
+const renderBase71=render;render=function(...args){if(!me)return renderBase71(...args);renderBase71(...args);if(me)updateAdminShell71()};
+const goBase71=go;go=function(p){if(!me||!Object.hasOwn(tabs,p))return;closeAdminMenu71();goBase71(p);window.scrollTo({top:0,left:0,behavior:'auto'})};
+const publicHeaderBase71=publicHeader;publicHeader=function(...args){cleanupAdmin71();return publicHeaderBase71(...args)};
+const publicViewBase71=publicView;publicView=function(...args){cleanupAdmin71();return publicViewBase71(...args)};
+const loginBase71=loginView;loginView=function(...args){cleanupAdmin71();return loginBase71(...args)};
+/* End administrator workspace V7.1. */
+
 init();</script><style>
 .calevent{border-left:3px solid var(--event-color,#2466d1)!important;background:color-mix(in srgb,var(--event-color,#2466d1) 11%,white)!important;color:var(--event-color,#2466d1)!important;overflow-wrap:anywhere}
 .calevent small{color:inherit!important}.event-colored218{border-left:4px solid var(--event-color,#2466d1)!important;padding-left:12px!important}.event-dot218{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--event-color,#2466d1);margin-inline-end:8px}#postColor{border-left:5px solid #2466d1}
@@ -689,5 +886,441 @@ body.publicEvents70 #publicCalendar{margin:12px 0 0}
 }
 @media(max-width:360px){body.publicPortal70 header{padding:10px;gap:6px}body.publicPortal70 header .brand h1{font-size:16px}body.publicPortal70 header .brandmark{width:29px;height:32px;font-size:15px}body.publicPortal70 #session{gap:4px}body.publicPortal70 #session>select{max-width:77px;font-size:10px}body.publicPortal70 main,body.homePortal69 main{padding:9px!important}.portalShortcut70>b{font-size:10px}.profileHero70 .profileHeroCopy70 h1{font-size:25px!important}.memberPortrait70{width:56px;height:56px}.portraitSlot70-5{width:49px;height:49px}.profileCrest70{width:99px}.portalGrid70 .homeSectionHead69 h2{font-size:14px!important}}
 @media(prefers-reduced-motion:reduce){.profileHero70 *,.portalShortcut70{transition:none!important;animation:none!important}}
+
+
+/* Admin workspace V7.1 */
+/* V7.1 administrator workspace. Deliberately isolated from public pages. */
+body.admin-mode.adminPortal71{
+  --admin-side71:244px;--admin-ink71:#172b49;--admin-muted71:#65758c;--admin-line71:#e0e7f0;
+  --admin-blue71:#2469d8;--admin-soft71:#edf4ff;--admin-canvas71:#f4f7fb;
+  background:var(--admin-canvas71);color:var(--admin-ink71);line-height:1.55;direction:ltr;
+}
+body.admin-mode.adminPortal71 main{
+  display:block;width:calc(100% - var(--admin-side71));max-width:1760px;margin:0 0 0 var(--admin-side71);
+  padding:28px clamp(24px,2.4vw,42px) 44px;min-width:0;
+}
+body.admin-mode.adminPortal71 header{
+  position:sticky;top:0;z-index:40;min-height:80px;margin-left:var(--admin-side71);align-items:center;
+  width:calc(100% - var(--admin-side71));padding:14px clamp(24px,2.4vw,42px);
+  background:#fff;border-bottom:1px solid var(--admin-line71);box-shadow:0 3px 12px #183c6b04;gap:18px;
+}
+body.admin-mode.adminPortal71 header .brand{min-width:0;gap:10px}
+body.admin-mode.adminPortal71 header .brandmark{display:none}
+body.admin-mode.adminPortal71 header h1{font-size:20px;line-height:1.25;letter-spacing:-.7px;color:var(--admin-ink71);overflow-wrap:anywhere}
+body.admin-mode.adminPortal71 header .brand small{display:block;font-size:10px;letter-spacing:1.1px;margin-top:4px;color:#8090a5}
+body.admin-mode.adminPortal71 #publicNav{display:none}
+body.admin-mode.adminPortal71 #session{gap:10px;flex-wrap:nowrap;min-width:0}
+body.admin-mode.adminPortal71 #session button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;font-size:13px;padding:9px 13px;white-space:nowrap}
+body.admin-mode.adminPortal71 #session .adminPublicButton71{background:#edf4ff;border-color:#dce8fa;color:#205db7}
+body.admin-mode.adminPortal71 #session .adminPublicButton71:hover{background:#dfedff;border-color:#b9d1f4}
+body.admin-mode.adminPortal71 #session .adminLogout71{background:#fff;border-color:#e2e8f0;color:#6b778a}
+body.admin-mode.adminPortal71 #session .adminLogout71:hover{background:#f5f7fb;color:#233a5c}
+body.admin-mode.adminPortal71 .adminIdentity71{display:flex;flex-direction:column;align-items:flex-end;line-height:1.4;gap:4px;margin-right:5px;min-width:0;max-width:170px}
+body.admin-mode.adminPortal71 .adminIdentity71 strong{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.admin-mode.adminPortal71 .adminIdentity71 span{font-size:10px;line-height:1.4;border-radius:5px;padding:2px 7px;background:#eaf6f3;color:#277b69;white-space:nowrap}
+body.admin-mode.adminPortal71 svg{width:20px;height:20px;flex-shrink:0;vertical-align:middle}
+body.admin-mode.adminPortal71 #adminMenuToggle71{display:none}
+body.admin-mode.adminPortal71 button{min-height:40px;background:#fff;border:1px solid #d8e2ef;color:#294260;border-radius:9px;padding:9px 13px;box-shadow:none;font-size:13px;line-height:1.45;font-weight:650;transition:background .15s,border-color .15s,box-shadow .15s}
+body.admin-mode.adminPortal71 button:hover{background:#f2f7ff;border-color:#bbd0ed;color:#1f5fb7}
+body.admin-mode.adminPortal71 button:disabled{opacity:.48;cursor:default}
+body.admin-mode.adminPortal71 button:focus-visible,body.admin-mode.adminPortal71 input:focus-visible,body.admin-mode.adminPortal71 select:focus-visible,body.admin-mode.adminPortal71 textarea:focus-visible,body.admin-mode.adminPortal71 .adminTableScroll71:focus-visible{outline:3px solid #8ab6f6;outline-offset:3px}
+body.admin-mode.adminPortal71 button.primary,body.admin-mode.adminPortal71 button.adminPrimary71{background:var(--admin-blue71);border-color:var(--admin-blue71);color:white;box-shadow:0 4px 10px #2469d815}
+body.admin-mode.adminPortal71 button.primary:hover,body.admin-mode.adminPortal71 button.adminPrimary71:hover{background:#1859bc;border-color:#1859bc;color:white}
+body.admin-mode.adminPortal71 button.danger{color:#b23f4e;background:#fff8f9;border-color:#f1d8dd}
+body.admin-mode.adminPortal71 button.danger:hover{background:#ffedf0;border-color:#e8b2bd;color:#a42136}
+body.admin-mode.adminPortal71 #nav{
+  position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;
+  width:var(--admin-side71);height:100vh;height:100dvh;padding:22px 14px 16px;margin:0;
+  border-radius:0;background:linear-gradient(165deg,#132e4e 0%,#10243f 68%,#102d46 100%);z-index:50;
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#426082 transparent;
+}
+body.admin-mode.adminPortal71 .adminNavBrand71{display:flex;align-items:center;gap:11px;color:#fff;padding:5px 10px 24px;margin-bottom:8px;border-bottom:1px solid #ffffff15;line-height:1.35}
+body.admin-mode.adminPortal71 .adminNavMark71{display:grid;place-items:center;width:42px;height:45px;flex-shrink:0;border:1px solid #95ccff66;border-radius:12px;background:linear-gradient(150deg,#3b8fee,#2263be);font-size:21px;font-weight:900;letter-spacing:-1px;box-shadow:0 5px 18px #0002;color:white}
+body.admin-mode.adminPortal71 .adminNavBrand71 strong{font-size:15px;display:block;letter-spacing:-.4px}
+body.admin-mode.adminPortal71 .adminNavBrand71 small{display:block;font-size:10px;letter-spacing:.5px;color:#a3bbd8;margin-top:4px}
+body.admin-mode.adminPortal71 .adminNavGroup71{margin:3px 0 9px;min-width:0}
+body.admin-mode.adminPortal71 .adminNavGroup71 h2{margin:0;padding:8px 13px 6px;font-size:10px;font-weight:700;letter-spacing:.8px;color:#90a7c5;line-height:1.5}
+body.admin-mode.adminPortal71 #nav .adminNavLink71,body.admin-mode.adminPortal71 .adminMenu71 .adminNavLink71{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;text-align:left;white-space:normal;margin:3px 0;padding:10px 13px;border:1px solid transparent;border-radius:9px;color:#d2deee;background:transparent;font-size:13px;font-weight:550;box-shadow:none;line-height:1.4}
+body.admin-mode.adminPortal71 #nav .adminNavLink71 span,body.admin-mode.adminPortal71 .adminMenu71 .adminNavLink71 span{display:block;width:auto;min-width:0;overflow-wrap:anywhere;flex:1}
+body.admin-mode.adminPortal71 .adminNavLink71 svg{width:19px;height:19px;color:#8faece}
+body.admin-mode.adminPortal71 #nav .adminNavLink71:hover,body.admin-mode.adminPortal71 .adminMenu71 .adminNavLink71:hover{background:#ffffff0d;border-color:#ffffff0b;color:#fff}
+body.admin-mode.adminPortal71 #nav .adminNavLink71.active,body.admin-mode.adminPortal71 .adminMenu71 .adminNavLink71.active{background:#2870d4;border-color:#3c83e1;color:white;font-weight:750;box-shadow:0 5px 12px #071b3433}
+body.admin-mode.adminPortal71 #nav .adminNavLink71.active svg,body.admin-mode.adminPortal71 .adminMenu71 .adminNavLink71.active svg{color:#fff}
+body.admin-mode.adminPortal71 .adminNavFoot71{padding:17px 12px 2px;margin-top:auto;border-top:1px solid #ffffff13;font-size:11px;color:#a9bfd9;line-height:1.7}
+body.admin-mode.adminPortal71 .adminNavFoot71 strong{display:block;color:#d7e8fa;font-weight:650}
+body.admin-mode.adminPortal71 .adminNavFoot71 span{display:inline-flex;padding:2px 7px;margin:5px 0 0;border-radius:5px;background:#ffffff0e;color:#b9d3ed;font-size:10px}
+body.admin-mode.adminPortal71 .adminHeading71{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:0 0 24px;min-width:0}
+body.admin-mode.adminPortal71 .adminHeading71>div{min-width:0}
+body.admin-mode.adminPortal71 .adminEyebrow71{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#5480b4;font-weight:800;margin:0 0 6px}
+body.admin-mode.adminPortal71 .adminHeading71 h2{font-size:27px;letter-spacing:-.9px;line-height:1.3;margin:0 0 8px;font-weight:850;color:#183252}
+body.admin-mode.adminPortal71 .adminDescription71{font-size:13px;color:var(--admin-muted71);line-height:1.6;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+body.admin-mode.adminPortal71 .adminHeadingActions71{display:flex;gap:8px;align-items:center;flex-shrink:0;flex-wrap:wrap}
+body.admin-mode.adminPortal71 .adminHeadingActions71 button{display:flex;gap:7px;align-items:center;justify-content:center}
+body.admin-mode.adminPortal71 #notice{border:1px solid #f0dcac;background:#fff8e8;color:#8c651e;padding:12px 15px;font-size:13px;line-height:1.6;margin-bottom:18px;border-radius:10px;overflow-wrap:anywhere}
+body.admin-mode.adminPortal71 #notice:empty{display:none}
+body.admin-mode.adminPortal71 #app{min-width:0}
+body.admin-mode.adminPortal71 [hidden]{display:none!important}
+body.admin-mode.adminPortal71 #app>section,body.admin-mode.adminPortal71 .adminPanel71{background:#fff;border:1px solid var(--admin-line71);border-radius:15px;padding:22px;margin:0 0 18px;min-width:0;box-shadow:0 4px 18px #244e7e04}
+body.admin-mode.adminPortal71 #app h2{font-size:17px;line-height:1.45;letter-spacing:-.35px;margin-bottom:16px;color:#213958;overflow-wrap:anywhere}
+body.admin-mode.adminPortal71 #app h3{font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+body.admin-mode.adminPortal71 #app p{font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+body.admin-mode.adminPortal71 .muted{color:var(--admin-muted71)}
+body.admin-mode.adminPortal71 .line{align-items:center;gap:8px;margin:14px 0;min-width:0}
+body.admin-mode.adminPortal71 .adminStats71{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:18px}
+body.admin-mode.adminPortal71 button.adminStat71{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding:20px;text-align:left;min-width:0;background:#fff;border:1px solid var(--admin-line71);border-radius:14px;box-shadow:0 4px 18px #244e7e04}
+body.admin-mode.adminPortal71 button.adminStat71:hover{border-color:#a3c2ed;box-shadow:0 6px 18px #3068ad0d;background:#fcfdff}
+body.admin-mode.adminPortal71 .adminStatIcon71{grid-column:2;grid-row:1 / span 3;display:grid;place-items:center;align-self:start;width:40px;height:40px;border-radius:12px;background:#edf4ff;color:#3779d4}
+body.admin-mode.adminPortal71 .adminStat71:nth-child(2) .adminStatIcon71{background:#e7f7f3;color:#259982}
+body.admin-mode.adminPortal71 .adminStat71:nth-child(3) .adminStatIcon71{background:#f2edff;color:#8766ce}
+body.admin-mode.adminPortal71 .adminStat71:nth-child(4) .adminStatIcon71{background:#fff4e4;color:#bf8b38}
+body.admin-mode.adminPortal71 .adminStatLabel71{grid-column:1;font-size:12px;color:#6b7b92;font-weight:600}
+body.admin-mode.adminPortal71 .adminStat71>strong{grid-column:1;font-size:29px;letter-spacing:-1px;line-height:1.3;font-variant-numeric:tabular-nums;color:#1d3759;margin-top:1px;overflow-wrap:anywhere}
+body.admin-mode.adminPortal71 .adminStat71>small{grid-column:1 / -1;color:#8a98aa;font-size:10px;font-weight:450;line-height:1.55;margin-top:2px}
+body.admin-mode.adminPortal71 .adminQuick71{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px}
+body.admin-mode.adminPortal71 .adminQuick71>button{display:grid;grid-template-columns:24px minmax(0,1fr) 12px;gap:2px 8px;align-items:center;text-align:left;min-width:0;padding:12px 14px;border-radius:10px;border-color:#e1e9f3;background:#f9fbff}
+body.admin-mode.adminPortal71 .adminQuick71>button:hover{background:#ebf3ff;border-color:#c4d9f3}
+body.admin-mode.adminPortal71 .adminQuick71>button>svg:first-child{grid-column:1;grid-row:1;color:#5484c8;width:21px;height:21px}
+body.admin-mode.adminPortal71 .adminQuick71>button>span{display:block;grid-column:2;grid-row:1;font-size:12px;color:#36577f;min-width:0;overflow-wrap:anywhere}
+body.admin-mode.adminPortal71 .adminQuick71>button>span>small{display:block;font-size:10px;color:#8a9ab0;font-weight:450;min-width:0;overflow-wrap:anywhere;margin-top:3px}
+body.admin-mode.adminPortal71 .adminQuick71>button>svg:last-child{grid-column:3;grid-row:1;width:13px;height:13px;color:#9aafca}
+body.admin-mode.adminPortal71 .adminDashboardGrid71{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+body.admin-mode.adminPortal71 .adminDashboardGrid71 .adminPanel71{margin:0}
+body.admin-mode.adminPortal71 .adminPanelHead71{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ecf0f5;padding-bottom:14px;margin-bottom:3px;min-width:0}
+body.admin-mode.adminPortal71 .adminPanelHead71 h3{margin:0;color:#213958;font-size:16px;letter-spacing:-.3px;font-weight:800;min-width:0}
+body.admin-mode.adminPortal71 .adminPanelHead71 button{display:flex;align-items:center;gap:4px;border:0;padding:5px 0 5px 8px;color:#7c8da3;background:none;font-size:11px;min-height:32px;flex-shrink:0;box-shadow:none}
+body.admin-mode.adminPortal71 .adminPanelHead71 button svg{width:13px;height:13px}
+body.admin-mode.adminPortal71 .adminPanelHead71 button:hover{color:#2469d8;background:none}
+body.admin-mode.adminPortal71 .adminSurveyRow71{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;gap:7px 12px;text-align:left;padding:16px 0;border:0;border-bottom:1px solid #edf1f6;border-radius:0;background:#fff;box-shadow:none}
+body.admin-mode.adminPortal71 .adminSurveyRow71:last-child{border-bottom:0;padding-bottom:3px}
+body.admin-mode.adminPortal71 .adminSurveyRow71:hover{background:#f9fbff}
+body.admin-mode.adminPortal71 .adminSurveyRow71>strong{grid-column:1;grid-row:1;min-width:0;overflow-wrap:anywhere;font-size:13px;line-height:1.5;color:#304c6f;font-weight:650}
+body.admin-mode.adminPortal71 .adminSurveyCount71{grid-column:2;grid-row:1;align-self:center;font-size:11px;color:#7990ad;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.admin-mode.adminPortal71 .adminProgress71{display:block;grid-column:1;grid-row:2;align-self:center;height:6px;background:#edf2f9;border-radius:8px;overflow:hidden;min-width:0}
+body.admin-mode.adminPortal71 .adminProgress71>i{display:block;height:100%;max-width:100%;border-radius:8px;background:linear-gradient(90deg,#5d9de9,#329bb3)}
+body.admin-mode.adminPortal71 .adminSurveyStatus71{grid-column:2;grid-row:2;color:#6c8c86;font-size:10px;font-weight:500;white-space:nowrap}
+body.admin-mode.adminPortal71 .adminEventRow71,body.admin-mode.adminPortal71 .adminNoticeRow71{display:flex;align-items:center;gap:13px;width:100%;padding:15px 0;border:0;border-bottom:1px solid #edf1f6;border-radius:0;text-align:left;background:#fff;box-shadow:none}
+body.admin-mode.adminPortal71 .adminEventRow71:last-child,body.admin-mode.adminPortal71 .adminNoticeRow71:last-child{border-bottom:0;padding-bottom:3px}
+body.admin-mode.adminPortal71 .adminEventRow71:hover,body.admin-mode.adminPortal71 .adminNoticeRow71:hover{background:#f9fbff}
+body.admin-mode.adminPortal71 .adminDateTile71{display:flex;flex-direction:column;align-items:center;justify-content:center;width:45px;min-height:50px;flex-shrink:0;border-radius:10px;background:#eff5ff;border:1px solid #dfebfb;color:#2b69b9;font-variant-numeric:tabular-nums;line-height:1.2}
+body.admin-mode.adminPortal71 .adminDateTile71 strong{font-size:20px;font-weight:800}
+body.admin-mode.adminPortal71 .adminDateTile71 small{font-size:9px;color:#799bc5;margin-top:3px;letter-spacing:.4px}
+body.admin-mode.adminPortal71 .adminDateTile71{border-left:3px solid var(--event-color71,#2b69b9)}
+body.admin-mode.adminPortal71 .adminDateTile71 small:first-child{margin:0 0 2px}
+body.admin-mode.adminPortal71 .adminListText71{display:block;min-width:0;flex:1}
+body.admin-mode.adminPortal71 .adminListText71 strong{display:block;font-size:13px;color:#2f4a6d;line-height:1.5;overflow-wrap:anywhere;font-weight:650}
+body.admin-mode.adminPortal71 .adminListText71 small{display:block;font-size:10px;color:#8394ab;line-height:1.7;margin-top:4px;overflow-wrap:anywhere;font-weight:450}
+body.admin-mode.adminPortal71 .adminNoticeRow71>svg{color:#81a4cf;width:20px;height:20px}
+body.admin-mode.adminPortal71 .adminNoticeRow71>svg:last-child{width:14px;height:14px;color:#a3b6cf}
+body.admin-mode.adminPortal71 .adminPowerTotal71{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:19px 0 14px}
+body.admin-mode.adminPortal71 .adminPowerTotal71 strong{font-size:29px;color:#244e7c;letter-spacing:-1px;line-height:1.3;font-variant-numeric:tabular-nums}
+body.admin-mode.adminPortal71 .adminPowerTotal71 span{font-size:11px;color:#8d9bb0}
+body.admin-mode.adminPortal71 .adminPowerTotal71 strong>small{font-size:14px;color:#7d9bbd;letter-spacing:0;margin-left:3px}
+body.admin-mode.adminPortal71 .adminPowerBars71{display:grid;gap:13px;padding:3px 0 5px}
+body.admin-mode.adminPortal71 .adminPowerBar71{display:grid;grid-template-columns:50px minmax(0,1fr) 85px;gap:10px;align-items:center;font-size:11px;color:#6d829e;font-variant-numeric:tabular-nums;min-width:0}
+body.admin-mode.adminPortal71 .adminPowerBar71 label{margin:0;grid-column:1;font-size:11px;font-weight:650;color:#617d9c}
+body.admin-mode.adminPortal71 .adminPowerBar71>span:first-child{grid-column:1;grid-row:1;font-size:11px;font-weight:650;color:#617d9c}
+body.admin-mode.adminPortal71 .adminPowerBar71>strong,body.admin-mode.adminPortal71 .adminPowerBar71>span:last-child{font-size:11px;grid-column:3;grid-row:1;text-align:right;font-weight:600;color:#4d719d;overflow-wrap:anywhere}
+body.admin-mode.adminPortal71 .adminPowerBar71>div,body.admin-mode.adminPortal71 .adminPowerBar71>.adminPowerTrack71,body.admin-mode.adminPortal71 .adminPowerBar71>span:has(>i){grid-column:2;grid-row:1;display:block;height:8px;background:#edf2f8;border-radius:8px;overflow:hidden;min-width:0}
+body.admin-mode.adminPortal71 .adminPowerBar71 i{height:100%;display:block;max-width:100%;border-radius:8px;background:var(--bar-color71,#568fe0)}
+body.admin-mode.adminPortal71 .adminEmpty71,body.admin-mode.adminPortal71 .adminError71{padding:28px 15px;text-align:center;color:#8a98ac;font-size:12px;line-height:1.7;margin:0}
+body.admin-mode.adminPortal71 .adminError71{color:#a56247;background:#fffaf4;border-radius:9px;margin-top:12px}
+body.admin-mode.adminPortal71 .adminError71 button{margin-top:9px}
+body.admin-mode.adminPortal71 input,body.admin-mode.adminPortal71 select,body.admin-mode.adminPortal71 textarea{min-width:0;max-width:100%;border:1px solid #d7e1ee;border-radius:9px;background:#fcfdff;color:#223e60;padding:10px 12px;font-size:14px;line-height:1.55;box-shadow:none}
+body.admin-mode.adminPortal71 textarea{min-height:116px;resize:vertical;width:100%}
+body.admin-mode.adminPortal71 input::placeholder,body.admin-mode.adminPortal71 textarea::placeholder{color:#9aa7ba;font-weight:400}
+body.admin-mode.adminPortal71 input[type=checkbox],body.admin-mode.adminPortal71 input[type=radio]{width:18px;height:18px;padding:0;flex-shrink:0;accent-color:#2a70d4}
+body.admin-mode.adminPortal71 label{font-size:12px;color:#576d88;margin:14px 0 7px;font-weight:650}
+body.admin-mode.adminPortal71 .adminForm71{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 18px;align-items:start}
+body.admin-mode.adminPortal71 .adminField71{display:flex;flex-direction:column;gap:7px;min-width:0;margin-bottom:15px}
+body.admin-mode.adminPortal71 .adminForm71>.adminField71{margin:0}
+body.admin-mode.adminPortal71 .adminField71>label{margin:0;font-size:12px;line-height:1.55}
+body.admin-mode.adminPortal71 .adminField71>input:not([type=checkbox]):not([type=radio]),body.admin-mode.adminPortal71 .adminField71>select,body.admin-mode.adminPortal71 .adminField71>textarea{width:100%}
+body.admin-mode.adminPortal71 .adminFieldFull71,body.admin-mode.adminPortal71 .adminFormActions71,body.admin-mode.adminPortal71 .adminForm71>.picker218{grid-column:1 / -1}
+body.admin-mode.adminPortal71 .adminForm71>label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px;margin:0;min-height:36px;font-weight:500}
+body.admin-mode.adminPortal71 .adminCheck71{display:flex;align-items:center;gap:8px;min-height:36px;font-weight:500}
+body.admin-mode.adminPortal71 .adminFormActions71{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:3px 0 0;padding-top:18px;border-top:1px solid #e9eef5}
+body.admin-mode.adminPortal71 .adminFormActions71 button{min-height:42px;padding-inline:17px}
+body.admin-mode.adminPortal71 #postForm .adminFormActions71>button:first-child,body.admin-mode.adminPortal71 .adminMemberCreate71 .line>button,body.admin-mode.adminPortal71 button[onclick="createInvite()"]{background:var(--admin-blue71);border-color:var(--admin-blue71);color:white}
+body.admin-mode.adminPortal71 #postForm .adminFormActions71>button:first-child:hover,body.admin-mode.adminPortal71 .adminMemberCreate71 .line>button:hover,body.admin-mode.adminPortal71 button[onclick="createInvite()"]:hover{background:#1859bc;border-color:#1859bc;color:white}
+body.admin-mode.adminPortal71 .picker218{min-width:0;background:#f8fafd;border:1px dashed #d7e3f1;border-radius:10px;padding:14px;margin:12px 0 16px}
+body.admin-mode.adminPortal71 .adminForm71>.picker218{margin:0}
+body.admin-mode.adminPortal71 .picker218>label{margin:0 0 10px;font-size:11px;color:#71859d;line-height:1.6}
+body.admin-mode.adminPortal71 .picker218 input[type=file]{width:100%;border:0;background:transparent;padding:0;font-size:12px;color:#8a99ac}
+body.admin-mode.adminPortal71 .picker218 input[type=file]::file-selector-button{font:inherit;border:1px solid #cfdded;background:white;border-radius:7px;color:#4a719d;padding:8px 12px;margin-right:10px;cursor:pointer}
+body.admin-mode.adminPortal71 .selected218{display:flex;gap:10px;flex-wrap:wrap;min-width:0}
+body.admin-mode.adminPortal71 .selected218>div{position:relative;max-width:130px;margin-top:12px}
+body.admin-mode.adminPortal71 .selected218 [data-remove]{position:absolute;right:-5px;top:6px;min-height:26px;width:26px;height:26px;border-radius:50%;padding:0;background:white;color:#9d4557;border-color:#e5c8d0;box-shadow:0 2px 8px #20375415}
+body.admin-mode.adminPortal71 .attachments218{display:flex;flex-wrap:wrap;gap:10px;min-width:0;margin:10px 0}
+body.admin-mode.adminPortal71 .attachments218:empty{display:none}
+body.admin-mode.adminPortal71 .attachments218 img{display:block;width:auto;max-width:min(240px,100%);max-height:220px;object-fit:contain;border:1px solid #e3eaf3;border-radius:10px;cursor:pointer;background:#f6f8fc}
+body.admin-mode.adminPortal71 .selected218 .attachments218 img{width:112px;height:82px;object-fit:cover}
+body.admin-mode.adminPortal71 #app.adminPostsGrid71{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:18px}
+body.admin-mode.adminPortal71 #app.adminPostsGrid71>section{margin:0}
+body.admin-mode.adminPortal71 #app.adminMembersGrid71{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.8fr);align-items:start;gap:18px}
+body.admin-mode.adminPortal71 #app.adminMembersGrid71>section{margin:0}
+body.admin-mode.adminPortal71 .adminMemberCreate71{position:sticky;top:102px}
+body.admin-mode.adminPortal71 #names{min-height:230px;line-height:1.7}
+body.admin-mode.adminPortal71 .adminMemberCreate71 .line button{width:100%}
+body.admin-mode.adminPortal71 .adminSearch71{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 14px;min-width:0;margin:0 0 16px}
+body.admin-mode.adminPortal71 .adminSearch71>label{grid-column:1 / -1;margin:0;font-size:11px;color:#8194ae}
+body.admin-mode.adminPortal71 .adminSearch71 input{width:100%;min-width:0}
+body.admin-mode.adminPortal71 .adminSearch71 svg{color:#88a0be}
+body.admin-mode.adminPortal71 .adminSearch71 small,body.admin-mode.adminPortal71 .adminSearch71>span{font-size:11px;white-space:nowrap;color:#91a0b4}
+body.admin-mode.adminPortal71 .adminTableScroll71{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#bdcde1 #f3f6fa;border:1px solid #e6ecf4;border-radius:10px;background:#fff}
+body.admin-mode.adminPortal71 .adminTable71{width:100%;min-width:0;border-collapse:separate;border-spacing:0;margin:0;font-size:12px;color:#385474}
+body.admin-mode.adminPortal71 .adminTable71 th{padding:12px 14px;border-bottom:1px solid #dfe7f2;background:#f5f8fc;color:#7890ad;font-size:11px;font-weight:650;text-align:left;line-height:1.5;white-space:normal}
+body.admin-mode.adminPortal71 .adminTable71 td{padding:12px 14px;border-bottom:1px solid #edf1f6;vertical-align:middle;line-height:1.6;overflow-wrap:anywhere}
+body.admin-mode.adminPortal71 .adminTable71 tbody tr:last-child td{border-bottom:0}
+body.admin-mode.adminPortal71 .adminTable71 .adminEmptyCell71{padding:24px 12px;text-align:center;font-weight:450;color:#899bb3}
+body.admin-mode.adminPortal71 .adminTable71 tbody tr:hover{background:#f8fbff}
+body.admin-mode.adminPortal71 .adminTable71 button{font-size:11px;padding:7px 10px;min-height:34px;white-space:nowrap;margin:2px 0}
+body.admin-mode.adminPortal71 .adminRowTitle71{font-weight:650;color:#2f4c70}
+body.admin-mode.adminPortal71 .adminRowActions71{white-space:normal;min-width:138px}
+body.admin-mode.adminPortal71 .adminRowActions71>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+body.admin-mode.adminPortal71 .adminWideTable71{min-width:720px}
+body.admin-mode.adminPortal71 .adminWideTable71 th,body.admin-mode.adminPortal71 .adminWideTable71 td{min-width:112px;max-width:300px}
+body.admin-mode.adminPortal71 .adminWideTable71 th:first-child,body.admin-mode.adminPortal71 .adminWideTable71 td:first-child{position:sticky;left:0;z-index:1;min-width:135px;max-width:180px;background:#fff;box-shadow:3px 0 5px #21406409}
+body.admin-mode.adminPortal71 .adminWideTable71 th:first-child{background:#f5f8fc;z-index:2}
+body.admin-mode.adminPortal71 .adminWideTable71 input[type=number]{width:96px;min-height:38px;padding:8px;min-width:78px;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+body.admin-mode.adminPortal71 .adminWideTable71 tbody tr:hover td:first-child{background:#f8fbff}
+body.admin-mode.adminPortal71 .adminCompactTable71 th:first-child,body.admin-mode.adminPortal71 .adminCompactTable71 td:first-child{width:66px;color:#7a94b4;font-variant-numeric:tabular-nums}
+body.admin-mode.adminPortal71 .adminCompactTable71 th:last-child,body.admin-mode.adminPortal71 .adminCompactTable71 td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.admin-mode.adminPortal71 .adminScrollHint71{display:flex;align-items:center;gap:6px;font-size:11px;color:#8b9eb6;line-height:1.6;margin:7px 0 12px}
+body.admin-mode.adminPortal71 .adminScrollHint71 svg{width:15px;height:15px}
+body.admin-mode.adminPortal71 #app.adminPowerGrid71{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+body.admin-mode.adminPortal71 #app.adminPowerGrid71>section{margin:0}
+body.admin-mode.adminPortal71 #app.adminPowerGrid71>section:first-child{grid-column:1 / -1}
+body.admin-mode.adminPortal71 .adminSurveyEditor71{padding:24px}
+body.admin-mode.adminPortal71 #app .adminQuestion71{position:relative;background:#f7faff;border:1px solid #e1eafa;border-left:3px solid #84b0eb;box-shadow:none;border-radius:11px;padding:17px 18px;margin:18px 0}
+body.admin-mode.adminPortal71 .adminQuestion71>label:first-child,body.admin-mode.adminPortal71 .adminQuestion71>.adminField71:first-child>label{color:#3e72b6;font-weight:750;font-size:12px}
+body.admin-mode.adminPortal71 .adminQuestion71>input[id^=dq]{width:100%;max-width:100%;margin-right:0;margin-bottom:10px}
+body.admin-mode.adminPortal71 .adminQuestion71>select{width:100%;max-width:320px}
+body.admin-mode.adminPortal71 .adminQuestionActions71{display:flex;align-items:center;gap:6px;justify-content:flex-end;padding-top:12px;border-top:1px solid #e5ecf6;margin-bottom:0}
+body.admin-mode.adminPortal71 .adminQuestionActions71 button{min-width:38px;min-height:36px;background:#fff;color:#6d85a4;padding:6px 11px;font-size:11px}
+body.admin-mode.adminPortal71 .adminQuestionActions71 button:last-child{color:#b16b77}
+body.admin-mode.adminPortal71 .survey-option{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:500}
+body.admin-mode.adminPortal71 .survey-field{border-color:#dce6f3;background:#f9fbfe;padding:15px}
+body.admin-mode.adminPortal71 .survey-field legend{font-size:13px;color:#47658a;font-weight:650}
+body.admin-mode.adminPortal71 #app.adminSettingsGrid71{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+body.admin-mode.adminPortal71 #app.adminSettingsGrid71>section{margin:0}
+body.admin-mode.adminPortal71 #app.adminSettingsGrid71>section:first-child,body.admin-mode.adminPortal71 #app .adminFullSpan71{grid-column:1 / -1}
+body.admin-mode.adminPortal71 .adminSettingsGrid71 .line{padding:12px 0;border-bottom:1px solid #eef2f7;margin:0;gap:10px}
+body.admin-mode.adminPortal71 .adminSettingsGrid71 .line:last-child{border-bottom:0}
+body.admin-mode.adminPortal71 .adminSettingsGrid71 .line>b{min-width:120px;max-width:100%;font-size:13px;overflow-wrap:anywhere}
+body.admin-mode.adminPortal71 .adminSettingsGrid71 .line>select{flex:1;min-width:120px}
+body.admin-mode.adminPortal71 .adminSettingsGrid71 #inviteResult{font-variant-numeric:tabular-nums;background:#f5f8fd;letter-spacing:1px}
+body.admin-mode.adminPortal71 .boardPanel218 .dashrow{margin-bottom:16px;align-items:center}
+body.admin-mode.adminPortal71 .boardPanel218 .dashrow h2{margin-bottom:0}
+body.admin-mode.adminPortal71 .boardToolbar218{padding:0 0 14px;margin:0;gap:12px;min-width:0}
+body.admin-mode.adminPortal71 .boardToolbar218 input{max-width:340px;min-width:0;width:100%}
+body.admin-mode.adminPortal71 .boardToolbar218>.muted{font-size:11px;flex-shrink:0}
+body.admin-mode.adminPortal71 .boardTable218 .adminCardTable71{min-width:0}
+body.admin-mode.adminPortal71 .boardTable218 td:first-child{width:50%}
+body.admin-mode.adminPortal71 .boardLink218{line-height:1.7;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+body.admin-mode.adminPortal71 .boardTag218{font-size:10px;background:#edf3fc;color:#6d8ab0}
+body.admin-mode.adminPortal71 .boardPagination218{margin:18px 0 0;font-size:11px;gap:14px;color:#8d9cb0}
+body.admin-mode.adminPortal71 .boardPagination218 button{min-width:70px;font-size:11px}
+body.admin-mode.adminPortal71 .boardPanel218 form{padding-top:18px;margin-top:20px;border-top:1px solid #e6edf6}
+body.admin-mode.adminPortal71 .boardPanel218 form>select{width:100%;max-width:420px}
+body.admin-mode.adminPortal71 .boardPanel218 form>button{margin-top:14px}
+body.admin-mode.adminPortal71 .reply218{padding:16px 18px;border-left:3px solid #8bb8e9;border-radius:9px;background:#f1f7ff;margin:18px 0;color:#4a719a}
+body.admin-mode.adminPortal71 .boardComment218{padding:18px 0;border-bottom-color:#edf1f6;overflow-wrap:anywhere}
+body.admin-mode.adminPortal71 .boardComment218>button{font-size:11px;min-height:34px;padding:6px 10px}
+body.admin-mode.adminPortal71 .boardDialog218{width:min(650px,calc(100vw - 36px));max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);padding:25px;border:1px solid #dce5f0;border-radius:16px;box-shadow:0 24px 100px #091f4b40}
+body.admin-mode.adminPortal71 .boardDialog218::backdrop{background:#112c4e75;backdrop-filter:blur(3px)}
+body.admin-mode.adminPortal71 .boardDialog218 .dashrow h2{margin-bottom:0}
+body.admin-mode.adminPortal71 .boardDialog218 .dashrow>button{width:40px;min-height:40px;padding:0;font-size:23px;color:#8394ac}
+body.admin-mode.adminPortal71 .boardDialog218 .picker218{margin-top:17px}
+body.admin-mode.adminPortal71.adminMenuOpen71{overflow:hidden}
+body.admin-mode.adminPortal71 .adminMenu71{position:fixed;inset:0 auto 0 0;margin:0;width:min(340px,88vw);height:100vh;height:100dvh;max-width:100%;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px max(22px,env(safe-area-inset-bottom));border:0;border-radius:0 20px 20px 0;background:linear-gradient(165deg,#173653,#102540);color:#fff;box-shadow:20px 0 80px #081b3740}
+body.admin-mode.adminPortal71 .adminMenu71::backdrop{background:#0b20366b;backdrop-filter:blur(3px)}
+body.admin-mode.adminPortal71 .adminMenu71[open]{display:flex;flex-direction:column}
+body.admin-mode.adminPortal71 .adminMenuTop71{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 8px 18px;border-bottom:1px solid #ffffff19;margin-bottom:16px}
+body.admin-mode.adminPortal71 .adminMenuTop71 h2{margin:0;font-size:18px;color:#fff;letter-spacing:-.5px}
+body.admin-mode.adminPortal71 .adminMenuTop71 button{width:44px;min-height:44px;padding:0;border:1px solid #ffffff1c;color:#c6d5e7;background:#ffffff0a;border-radius:10px}
+body.admin-mode.adminPortal71 .adminMenuIdentity71{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 3px 13px;padding:11px 12px;border:1px solid #ffffff0c;border-radius:8px;background:#ffffff07;font-size:12px;color:#afc4de;overflow-wrap:anywhere}
+body.admin-mode.adminPortal71 .adminMenuIdentity71 strong{color:#e6f1ff;font-size:13px}
+body.admin-mode.adminPortal71 .adminMenuIdentity71 span{font-size:10px;background:#ffffff0d;border-radius:5px;padding:4px 7px;white-space:nowrap}
+body.admin-mode.adminPortal71 .adminMenu71 .adminNavGroup71{margin-bottom:6px}
+body.admin-mode.adminPortal71 .adminMenu71 .adminNavLink71{min-height:46px;font-size:14px;padding:11px 13px}
+body.admin-mode.adminPortal71 .adminMenu71>nav{display:block;margin:0 0 12px;min-width:0}
+body.admin-mode.adminPortal71 .adminMenuTop71 small{display:block;font-size:9px;color:#9ebbd9;letter-spacing:1.7px;margin-bottom:5px}
+body.admin-mode.adminPortal71 .adminMenuBottom71{display:grid;gap:8px;margin-top:auto;border-top:1px solid #ffffff18;padding:17px 5px 0}
+body.admin-mode.adminPortal71 .adminMenuBottom71 button{display:flex;align-items:center;gap:11px;min-height:46px;padding:11px 13px;background:#ffffff0b;border-color:#ffffff16;color:#cadcee;text-align:left;font-size:12px;font-weight:550}
+body.admin-mode.adminPortal71 .adminMenuBottom71 button:hover{color:white;background:#ffffff14}
+body.admin-mode.adminPortal71 .adminMenuBottom71 button svg{width:18px;height:18px;color:#a8c2de}
+@media(min-width:1800px){
+  body.admin-mode.adminPortal71 main{padding-top:32px}
+  body.admin-mode.adminPortal71 .adminDashboardGrid71{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  body.admin-mode.adminPortal71 .adminPanel71{padding:25px}
+}
+@media(max-width:1200px){
+  body.admin-mode.adminPortal71{--admin-side71:220px}
+  body.admin-mode.adminPortal71 main{padding:24px}
+  body.admin-mode.adminPortal71 header{padding:14px 24px}
+  body.admin-mode.adminPortal71 button.adminStat71{padding:16px}
+  body.admin-mode.adminPortal71 .adminStatIcon71{width:34px;height:34px;border-radius:10px}
+  body.admin-mode.adminPortal71 .adminStat71>strong{font-size:25px}
+  body.admin-mode.adminPortal71 .adminStats71{gap:12px}
+  body.admin-mode.adminPortal71 #app.adminMembersGrid71{grid-template-columns:minmax(220px,.75fr) minmax(0,1.4fr)}
+  body.admin-mode.adminPortal71 #app.adminPostsGrid71{grid-template-columns:minmax(0,1fr);gap:18px}
+  body.admin-mode.adminPortal71 .adminIdentity71{max-width:130px}
+}
+@media(max-width:960px){
+  body.admin-mode.adminPortal71{--admin-side71:0px}
+  body.admin-mode.adminPortal71 #nav{display:none}
+  body.admin-mode.adminPortal71 header{margin:0;width:100%;padding:12px 22px;min-height:72px;gap:15px}
+  body.admin-mode.adminPortal71 header .brand{gap:10px}
+  body.admin-mode.adminPortal71 #adminMenuToggle71{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;background:white;color:#446589;border:1px solid #e0e8f2;flex-shrink:0}
+  body.admin-mode.adminPortal71 #adminMenuToggle71 svg{width:21px;height:21px}
+  body.admin-mode.adminPortal71 #session button{min-height:44px}
+  body.admin-mode.adminPortal71 main{width:100%;margin:0;padding:24px 22px 40px}
+  body.admin-mode.adminPortal71 .adminHeading71{margin-bottom:21px}
+  body.admin-mode.adminPortal71 .adminHeading71 h2{font-size:25px}
+  body.admin-mode.adminPortal71 .adminDashboardGrid71{gap:15px}
+  body.admin-mode.adminPortal71 .adminMemberCreate71{top:94px}
+}
+@media(max-width:760px){
+  body.admin-mode.adminPortal71 header .brand small{display:none}
+  body.admin-mode.adminPortal71 .adminIdentity71{display:none}
+  body.admin-mode.adminPortal71 .adminStats71{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  body.admin-mode.adminPortal71 .adminQuick71{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  body.admin-mode.adminPortal71 .adminDashboardGrid71{grid-template-columns:minmax(0,1fr);gap:15px}
+  body.admin-mode.adminPortal71 .adminHeading71{align-items:flex-start;flex-direction:column;gap:14px}
+  body.admin-mode.adminPortal71 .adminHeadingActions71{width:100%;gap:8px}
+  body.admin-mode.adminPortal71 .adminHeadingActions71 button{min-height:42px}
+  body.admin-mode.adminPortal71 #app.adminMembersGrid71{grid-template-columns:minmax(0,1fr);gap:16px}
+  body.admin-mode.adminPortal71 .adminMemberCreate71{position:static}
+  body.admin-mode.adminPortal71 #names{min-height:120px}
+  body.admin-mode.adminPortal71 #app.adminPowerGrid71{grid-template-columns:minmax(0,1fr);gap:15px}
+  body.admin-mode.adminPortal71 #app.adminSettingsGrid71{grid-template-columns:minmax(0,1fr);gap:15px}
+  body.admin-mode.adminPortal71 .adminPowerBar71{grid-template-columns:50px minmax(0,1fr) 88px}
+}
+@media(max-width:640px){
+  body.admin-mode.adminPortal71{font-size:14px}
+  body.admin-mode.adminPortal71 header{padding:10px 14px;min-height:64px;gap:8px}
+  body.admin-mode.adminPortal71 header .brand{gap:8px;flex:1}
+  body.admin-mode.adminPortal71 header h1{font-size:16px;line-height:1.3;letter-spacing:-.5px}
+  body.admin-mode.adminPortal71 #adminMenuToggle71{width:44px;height:44px;min-height:44px;border-radius:9px}
+  body.admin-mode.adminPortal71 #session{gap:5px}
+  body.admin-mode.adminPortal71 #session button{padding:8px 9px;font-size:11px;min-height:44px;gap:5px}
+  body.admin-mode.adminPortal71 #session button svg{width:18px;height:18px}
+  body.admin-mode.adminPortal71 #session .adminLogout71{width:44px;padding:8px}
+  body.admin-mode.adminPortal71 #session .adminLogout71 span{display:none}
+  body.admin-mode.adminPortal71 main{padding:20px 14px 30px}
+  body.admin-mode.adminPortal71 .adminHeading71{margin-bottom:19px;gap:13px}
+  body.admin-mode.adminPortal71 .adminHeading71 h2{font-size:23px;line-height:1.35;margin-bottom:6px}
+  body.admin-mode.adminPortal71 .adminDescription71{font-size:12px;line-height:1.65}
+  body.admin-mode.adminPortal71 .adminEyebrow71{font-size:9px;margin-bottom:5px}
+  body.admin-mode.adminPortal71 .adminHeadingActions71 button{flex:1;min-width:0;min-height:44px;font-size:12px;padding:10px 11px;gap:6px}
+  body.admin-mode.adminPortal71 .adminHeadingActions71 button svg{width:17px;height:17px}
+  body.admin-mode.adminPortal71 button{min-height:44px;font-size:12px;line-height:1.5;padding:10px 12px}
+  body.admin-mode.adminPortal71 input,body.admin-mode.adminPortal71 select,body.admin-mode.adminPortal71 textarea{font-size:16px;min-height:44px;padding:10px 11px}
+  body.admin-mode.adminPortal71 input[type=checkbox],body.admin-mode.adminPortal71 input[type=radio]{min-height:18px;height:18px;width:18px;padding:0}
+  body.admin-mode.adminPortal71 textarea{min-height:120px}
+  body.admin-mode.adminPortal71 #app>section,body.admin-mode.adminPortal71 .adminPanel71{padding:17px 15px;border-radius:13px;margin-bottom:15px}
+  body.admin-mode.adminPortal71 #app h2{font-size:16px;margin-bottom:15px}
+  body.admin-mode.adminPortal71 #app p{font-size:12px;line-height:1.7}
+  body.admin-mode.adminPortal71 .line{gap:7px;margin:12px 0}
+  body.admin-mode.adminPortal71 .adminStats71{gap:10px;margin-bottom:14px}
+  body.admin-mode.adminPortal71 button.adminStat71{padding:15px 13px;gap:5px 4px;border-radius:12px}
+  body.admin-mode.adminPortal71 .adminStatIcon71{width:31px;height:31px;border-radius:9px}
+  body.admin-mode.adminPortal71 .adminStatIcon71 svg{width:17px;height:17px}
+  body.admin-mode.adminPortal71 .adminStatLabel71{font-size:11px;line-height:1.5}
+  body.admin-mode.adminPortal71 .adminStat71>strong{font-size:24px}
+  body.admin-mode.adminPortal71 .adminStat71>small{font-size:9px;line-height:1.6}
+  body.admin-mode.adminPortal71 .adminQuick71{gap:8px;margin-bottom:17px}
+  body.admin-mode.adminPortal71 .adminQuick71>button{padding:11px 12px;gap:2px 6px;grid-template-columns:20px minmax(0,1fr) 10px}
+  body.admin-mode.adminPortal71 .adminQuick71>button>span{font-size:11px}
+  body.admin-mode.adminPortal71 .adminQuick71>button>span>small{font-size:9px}
+  body.admin-mode.adminPortal71 .adminPanelHead71{padding-bottom:12px;gap:8px}
+  body.admin-mode.adminPortal71 .adminPanelHead71 h3{font-size:15px}
+  body.admin-mode.adminPortal71 .adminPanelHead71 button{font-size:10px;min-height:44px}
+  body.admin-mode.adminPortal71 .adminSurveyRow71{gap:7px 10px;padding:15px 0}
+  body.admin-mode.adminPortal71 .adminSurveyRow71>strong{font-size:12px}
+  body.admin-mode.adminPortal71 .adminSurveyCount71{font-size:10px}
+  body.admin-mode.adminPortal71 .adminSurveyStatus71{font-size:9px}
+  body.admin-mode.adminPortal71 .adminEventRow71,body.admin-mode.adminPortal71 .adminNoticeRow71{padding:14px 0;gap:11px}
+  body.admin-mode.adminPortal71 .adminListText71 strong{font-size:12px}
+  body.admin-mode.adminPortal71 .adminListText71 small{font-size:10px}
+  body.admin-mode.adminPortal71 .adminDateTile71{width:42px;min-height:47px}
+  body.admin-mode.adminPortal71 .adminDateTile71 strong{font-size:18px}
+  body.admin-mode.adminPortal71 .adminPowerTotal71 strong{font-size:27px}
+  body.admin-mode.adminPortal71 .adminForm71{grid-template-columns:minmax(0,1fr);gap:15px}
+  body.admin-mode.adminPortal71 .adminSearch71{grid-template-columns:minmax(0,1fr);gap:7px}
+  body.admin-mode.adminPortal71 .adminSearch71>span{justify-self:end;font-size:10px}
+  body.admin-mode.adminPortal71 .adminField71{margin-bottom:15px}
+  body.admin-mode.adminPortal71 .adminFormActions71{padding-top:15px;gap:8px;margin-bottom:0}
+  body.admin-mode.adminPortal71 .adminFormActions71 button{flex:1 1 calc(50% - 8px);min-height:44px;padding:10px 8px;font-size:12px;white-space:normal}
+  body.admin-mode.adminPortal71 .picker218{padding:12px}
+  body.admin-mode.adminPortal71 .picker218 input[type=file]{font-size:12px;min-height:40px;padding:0}
+  body.admin-mode.adminPortal71 .picker218 input[type=file]::file-selector-button{min-height:40px;font-size:12px}
+  body.admin-mode.adminPortal71 .attachments218 img{max-width:100%;max-height:260px}
+  body.admin-mode.adminPortal71 .adminTable71 button{min-height:44px;font-size:12px;padding:8px 12px}
+  body.admin-mode.adminPortal71 .adminTable71 th,body.admin-mode.adminPortal71 .adminTable71 td{padding:12px 10px}
+  body.admin-mode.adminPortal71 .adminTableScroll71:has(.adminCardTable71){border:0;border-radius:0;overflow:visible;background:transparent}
+  body.admin-mode.adminPortal71 .adminCardTable71{display:block;min-width:0;width:100%;border:0}
+  body.admin-mode.adminPortal71 .adminCardTable71 thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  body.admin-mode.adminPortal71 .adminCardTable71 tbody{display:grid;gap:11px;min-width:0}
+  body.admin-mode.adminPortal71 .adminCardTable71 tr{display:block;min-width:0;border:1px solid #e1e9f3;border-radius:10px;padding:5px 12px 10px;background:#fff}
+  body.admin-mode.adminPortal71 .adminCardTable71 tr:hover{background:#fff}
+  body.admin-mode.adminPortal71 .adminCardTable71 td{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:start;min-width:0;max-width:none;width:auto;padding:7px 0;border:0;font-size:12px;line-height:1.7;white-space:normal;overflow-wrap:anywhere;background:transparent}
+  body.admin-mode.adminPortal71 .adminCardTable71 td::before{content:attr(data-label);font-size:10px;font-weight:550;color:#94a3b9;overflow-wrap:anywhere;padding-top:2px}
+  body.admin-mode.adminPortal71 .adminCardTable71 td:first-child{display:block;width:auto;max-width:none;padding:11px 0 9px;border-bottom:1px solid #edf1f7;margin-bottom:5px;color:#315578;font-size:13px;font-weight:700}
+  body.admin-mode.adminPortal71 .adminCardTable71 td:first-child::before{display:none}
+  body.admin-mode.adminPortal71 .adminCardTable71 td[colspan]{display:block;text-align:center;padding:20px 5px;color:#91a1b6;font-weight:450;font-size:12px}
+  body.admin-mode.adminPortal71 .adminCardTable71 td[colspan]::before{display:none}
+  body.admin-mode.adminPortal71 .adminCardTable71 .adminRowActions71{display:flex;justify-content:flex-end;flex-wrap:wrap;align-items:center;gap:7px;margin-top:3px;padding-top:9px;min-width:0}
+  body.admin-mode.adminPortal71 .adminCardTable71 .adminRowActions71::before{margin-right:auto;padding-top:0}
+  body.admin-mode.adminPortal71 .adminCardTable71 .adminRowActions71 button{margin:0;min-width:72px;min-height:44px}
+  body.admin-mode.adminPortal71 .adminWideTable71{min-width:760px}
+  body.admin-mode.adminPortal71 .adminWideTable71 th:first-child,body.admin-mode.adminPortal71 .adminWideTable71 td:first-child{min-width:112px;max-width:150px;font-size:12px}
+  body.admin-mode.adminPortal71 .adminWideTable71 input[type=number]{font-size:16px;min-height:44px;width:96px;min-width:90px}
+  body.admin-mode.adminPortal71 .adminScrollHint71{font-size:10px;margin:5px 0 11px}
+  body.admin-mode.adminPortal71 #app .adminQuestion71{padding:15px 13px;border-radius:10px;margin:16px 0}
+  body.admin-mode.adminPortal71 .adminQuestion71>select{max-width:100%}
+  body.admin-mode.adminPortal71 .adminQuestionActions71{gap:6px;margin-top:14px}
+  body.admin-mode.adminPortal71 .adminQuestionActions71 button{min-height:44px;min-width:42px;font-size:12px;padding:8px 10px;flex:0 1 auto}
+  body.admin-mode.adminPortal71 .adminSettingsGrid71 .line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+  body.admin-mode.adminPortal71 .adminSettingsGrid71 .line>b{grid-column:1 / -1;min-width:0}
+  body.admin-mode.adminPortal71 .adminSettingsGrid71 .line>select{min-width:0;width:100%}
+  body.admin-mode.adminPortal71 .adminSettingsGrid71 .line>button:only-child{grid-column:1 / -1}
+  body.admin-mode.adminPortal71 .boardToolbar218{flex-wrap:wrap;gap:9px}
+  body.admin-mode.adminPortal71 .boardToolbar218 input{width:100%;max-width:none}
+  body.admin-mode.adminPortal71 .boardToolbar218>.muted{width:100%}
+  body.admin-mode.adminPortal71 .boardLink218{font-size:13px;min-height:40px}
+  body.admin-mode.adminPortal71 .boardTag218{font-size:10px;line-height:1.8}
+  body.admin-mode.adminPortal71 .boardPagination218 button{min-height:44px;font-size:11px}
+  body.admin-mode.adminPortal71 .boardPanel218 .dashrow{gap:10px}
+  body.admin-mode.adminPortal71 .boardPanel218 .dashrow button{font-size:12px}
+  body.admin-mode.adminPortal71 .boardPanel218 form>select{max-width:none}
+  body.admin-mode.adminPortal71 .boardPanel218 form>button{width:100%;min-height:44px}
+  body.admin-mode.adminPortal71 .boardComment218>button{min-height:44px;font-size:12px}
+  body.admin-mode.adminPortal71 .boardDialog218{width:calc(100vw - 20px);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:18px 16px;border-radius:14px}
+  body.admin-mode.adminPortal71 .boardDialog218 form>button{width:100%;margin-top:12px}
+  body.admin-mode.adminPortal71 .boardDialog218 .dashrow>button{min-height:44px;width:44px}
+  body.admin-mode.adminPortal71 .adminEmpty71,body.admin-mode.adminPortal71 .adminError71{padding:24px 12px;font-size:11px}
+}
+@media(max-width:390px){
+  body.admin-mode.adminPortal71 header{padding:9px 10px}
+  body.admin-mode.adminPortal71 header h1{font-size:15px}
+  body.admin-mode.adminPortal71 #session .adminPublicButton71{padding:8px;gap:4px;font-size:10px}
+  body.admin-mode.adminPortal71 #session .adminPublicButton71 svg{width:16px;height:16px}
+  body.admin-mode.adminPortal71 #session .adminLogout71{width:44px}
+  body.admin-mode.adminPortal71 main{padding-inline:11px}
+  body.admin-mode.adminPortal71 .adminStat71>strong{font-size:22px}
+  body.admin-mode.adminPortal71 button.adminStat71{padding:13px 11px;column-gap:3px}
+  body.admin-mode.adminPortal71 .adminStatIcon71{width:28px;height:28px}
+  body.admin-mode.adminPortal71 .adminStatIcon71 svg{width:16px;height:16px}
+  body.admin-mode.adminPortal71 .adminQuick71>button{padding:10px;column-gap:4px}
+  body.admin-mode.adminPortal71 .adminQuick71>button>span>small{font-size:9px}
+  body.admin-mode.adminPortal71 .adminPowerBar71{grid-template-columns:42px minmax(0,1fr) 80px;gap:8px}
+}
+@media(max-height:700px){
+  body.admin-mode.adminPortal71 .adminMemberCreate71{position:static}
+}
+@media(prefers-reduced-motion:reduce){
+  body.admin-mode.adminPortal71 *,body.admin-mode.adminPortal71 *::before,body.admin-mode.adminPortal71 *::after{scroll-behavior:auto;transition:none;animation:none}
+}
 
 </style></body></html>
